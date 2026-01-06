@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تحدي السرعة العالمي</title>
+    <style>
+        body { background-color: #0d1117; color: #00ff41; font-family: 'Courier New', monospace; text-align: center; padding-top: 50px; transition: 0.5s; margin: 0; height: 100vh; overflow: hidden; }
+        .box { border: 2px solid #00ff41; padding: 40px; display: inline-block; border-radius: 15px; background: rgba(0,0,0,0.9); position: relative; z-index: 10; }
+        input { background: #000; border: 1px solid #00ff41; color: #00ff41; padding: 15px; width: 80%; text-align: center; font-size: 1.5rem; outline: none; }
+        #bg-text { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 5vw; color: rgba(255,0,0,0.1); z-index: 1; pointer-events: none; display: none; white-space: nowrap; }
+        #ghost-link { display: none; color: #fff; background: blue; padding: 5px; text-decoration: none; font-size: 0.8rem; margin-top: 10px; }
+        .blood-mode { background-color: #440000 !important; }
+        .blood-text { color: #ff0000 !important; border-color: #ff0000 !important; }
+    </style>
+</head>
+<body onbeforeunload="return 'هل أنت متأكد؟ لا يمكن الهروب الآن!'">
+
+    <div id="bg-text">NO ONE CAN SAVE YOU NOW</div>
+
+    <div class="box" id="main-box">
+        <h1 id="title">تحدي الكتابة: المستوى <span id="lvl-num">1</span></h1>
+        <p id="instruction">اكتب الكلمة التالية بسرعة:</p>
+        <h2 id="target-word" style="font-size: 2.5rem;">الأخطبوط</h2>
+        <input type="text" id="userInput" autocomplete="off" placeholder="اكتب هنا...">
+        <a href="#" id="ghost-link">انقر هنا للحصول على جدول المساعدة (Farcall Table)</a>
+    </div>
+
+    <script>
+        const farcallTable = {'أ':'خ','ب':'و','ت':'ا','ث':'ر','ج':'ز','ح':'م','د':'ت','ر':'ج','ز':'ح','س':'د','ش':'ذ','ص':'ر','خ':'و','ذ':'ث','ض':'ذ','ط':'س','ظ':'ذ','ع':'ص','غ':'ض','ف':'ط','ق':'ظ','ك':'ع','ل':'غ','م':'ف','ن':'ق','هـ':'ك','و':'ل','ي':'ن'};
+        const levels = ["الأخطبوط", "الإستراتيجية", "السفسطائية", "البرمجة", "التشفير", "خوارزمية", "مستنقع", "قسطنطينية", "بروتوكول", "النهاية"];
+        let currentLvl = 1;
+
+        const input = document.getElementById('userInput');
+        const box = document.getElementById('main-box');
+        const bgText = document.getElementById('bg-text');
+        const ghostLink = document.getElementById('ghost-link');
+
+        input.addEventListener('input', function() {
+            if (currentLvl < 10 && this.value === levels[currentLvl - 1]) {
+                currentLvl++;
+                this.value = "";
+                document.getElementById('lvl-num').innerText = currentLvl;
+                document.getElementById('target-word').innerText = levels[currentLvl - 1];
+            }
+        });
+
+        // المستوى العاشر: التحويل والدموية
+        input.addEventListener('keydown', function(e) {
+            if (currentLvl === 10) {
+                // تفعيل الرعب عند أول محاولة كتابة
+                document.body.classList.add('blood-mode');
+                box.classList.add('blood-text');
+                input.classList.add('blood-text');
+                bgText.style.display = "block";
+                document.getElementById('title').innerText = "FATAL ERROR";
+
+                if (e.key.length === 1) {
+                    e.preventDefault();
+                    this.value += farcallTable[e.key] || e.key;
+                }
+
+                // عند الضغط على Backspace (المسح)
+                if (e.key === "Backspace") {
+                    ghostLink.style.display = "inline-block";
+                    setTimeout(() => { ghostLink.style.display = "none"; }, 150); // يختفي بعد 150 مللي ثانية
+                }
+            }
+        });
+
+        // منع الخروج بسهولة
+        window.onkeydown = function(e) {
+            if (currentLvl === 10 && e.key === "Escape") return false; 
+        };
+    </script>
+</body>
+</html>
